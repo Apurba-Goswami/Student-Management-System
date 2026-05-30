@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>SMS</h2>
+
+    <ul>
+
+        <li class="active">
+            <a href="/students">Dashboard</a>
+        </li>
+
+        <li>
+            <a href="/students">Students</a>
+        </li>
+
+        <li>
+            <a href="/courses">Courses</a>
+        </li>
+
+        <li>
+            <a href="/attendance">Attendance</a>
+        </li>
+
+        <li>
+            <a href="/settings">Settings</a>
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+
+        <h1>Student Dashboard</h1>
+
+        <a href="/students/new"
+           class="add-btn">
+
+            + Add Student
+
+        </a>
+
+    </div>
+
+    <!-- Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Total Students</h3>
+
+            <p th:text="${#lists.size(students)}"></p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Average Marks</h3>
+
+            <p th:text="${#numbers.formatDecimal(avgMarks,1,1) + '%'}"></p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Average Attendance</h3>
+
+            <p th:text="${#numbers.formatDecimal(avgAttendance,1,1) + '%'}"></p>
+
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="search-box">
+
+        <input type="text"
+               placeholder="Search students...">
+
+    </div>
+
+    <!-- Table -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Marks</th>
+                <th>Attendance</th>
+                <th>Status</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="student : ${students}">
+
+                <td th:text="${student.id}"></td>
+
+                <td th:text="${student.name}"></td>
+
+                <td th:text="${student.email}"></td>
+
+                <td th:text="${student.course}"></td>
+
+                <td th:text="${student.marks}"></td>
+
+                <td th:text="${student.attendance + '%'}"></td>
+
+                <td>
+
+                    <span class="status active-status">
+                        Active
+                    </span>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+  <title>Settings</title>
+
+  <link rel="stylesheet"
+        th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+  <h2>SMS</h2>
+
+  <ul>
+
+    <li>
+      <a href="/students">Dashboard</a>
+    </li>
+
+    <li>
+      <a href="/students">Students</a>
+    </li>
+
+    <li>
+      <a href="/courses">Courses</a>
+    </li>
+
+    <li>
+      <a href="/attendance">Attendance</a>
+    </li>
+
+    <li class="active">
+      <a href="/settings">Settings</a>
+    </li>
+
+  </ul>
+
+</div>
+
+<div class="main-content">
+
+  <div class="topbar">
+
+    <h1>Settings</h1>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <h3>Admin Name</h3>
+
+      <p>Apurba</p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Theme</h3>
+
+      <p>Dark</p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>Project</h3>
+
+      <p>Student Management</p>
+
+    </div>
+
+  </div>
+
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+
+      <tr>
+
+        <th>Setting</th>
+        <th>Value</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+        <td>Language</td>
+        <td>English</td>
+      </tr>
+
+      <tr>
+        <td>Database</td>
+        <td>MySQL</td>
+      </tr>
+
+      <tr>
+        <td>Framework</td>
+        <td>Spring Boot</td>
+      </tr>
+
+      <tr>
+        <td>Frontend</td>
+        <td>Thymeleaf</td>
+      </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+</body>
+</html>
